@@ -12,7 +12,8 @@ import {
 
 const MAX_HISTORY_POINTS = 60;
 const SIMULATION_ID = "sim-001";
-const SIMULATION_URL = `http://127.0.0.1:8000/simulation/${SIMULATION_ID}`;
+const API_BASE_URL = "https://sentinel-alpha-engine.onrender.com";
+const SIMULATION_URL = `${API_BASE_URL}/simulation/${SIMULATION_ID}`;
 const AGENT_COLORS = {
   "Apex-Shark": "#ec4899",
   "Bot 1": "#22c55e",
@@ -108,7 +109,7 @@ export default function Dashboard() {
 
   async function injectShock(shockType) {
     try {
-      await fetch(`http://127.0.0.1:8000/simulation/${SIMULATION_ID}/inject`, {
+      await fetch(`${API_BASE_URL}/simulation/${SIMULATION_ID}/inject`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
